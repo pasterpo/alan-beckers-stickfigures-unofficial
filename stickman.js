@@ -98,18 +98,18 @@
       return this.currentWorkArea;
     }
     getActiveIE() { return this.activeIE; }
-    get floor() { return this.getFloor(); }
-    get ceiling() { return this.getCeiling(); }
-    get wall() { return this.getWall(); }
-    getFloor() {
+    get floor() { return this.getFloor(false); }
+    get ceiling() { return this.getCeiling(false); }
+    get wall() { return this.getWall(false); }
+    getFloor(_ignoreSeparator = false) {
       if (this.getActiveIE().topBorder.isOn(this.mascot.anchor)) return this.getActiveIE().topBorder;
       return this.getWorkArea().bottomBorder.isOn(this.mascot.anchor) ? this.getWorkArea().bottomBorder : NOT_ON_BORDER;
     }
-    getCeiling() {
+    getCeiling(_ignoreSeparator = false) {
       if (this.getActiveIE().bottomBorder.isOn(this.mascot.anchor)) return this.getActiveIE().bottomBorder;
       return this.getWorkArea().topBorder.isOn(this.mascot.anchor) ? this.getWorkArea().topBorder : NOT_ON_BORDER;
     }
-    getWall() {
+    getWall(_ignoreSeparator = false) {
       if (this.mascot.lookRight) {
         if (this.getActiveIE().leftBorder.isOn(this.mascot.anchor)) return this.getActiveIE().leftBorder;
         if (this.getWorkArea().rightBorder.isOn(this.mascot.anchor)) return this.getWorkArea().rightBorder;
@@ -458,7 +458,7 @@
         this.velocityY = Number(this.evalParam('InitialVY', 0));
       }
       if (this.type === 'Embedded' && this.params.Class?.endsWith('.Dragged')) {
-        this.footX = this.mascot.environment.cursor.x + Math.round(Number(this.evalParam('OffsetX', 0)) * this.scaling);
+        this.footX = this.mascot.environment.cursor.x;
         this.timeToRegist = 250;
       }
       if (this.type === 'Sequence' || this.type === 'Select') {
@@ -643,21 +643,18 @@
       this.mascot.dragging = true;
       this.mascot.environment.refreshWorkArea();
       const cursor = this.mascot.environment.cursor;
-      const offsetX = Number(this.evalParam('OffsetX', 0));
-      const offsetY = Number(this.evalParam('OffsetY', 120));
-      if (Math.abs(cursor.x - this.mascot.anchor.x + Math.round(offsetX * this.scaling)) >= 5) {
+      if (Math.abs(cursor.x - this.mascot.anchor.x) >= 5) {
         this.startTime = this.mascot.time;
       }
       const newX = cursor.x;
       this.footDx = (this.footDx + (newX - this.footX) * 0.1) * 0.8;
       this.footX = this.footX + this.footDx;
-      this.variables.FootDX = this.footDx;
       this.variables.FootX = this.footX;
       const anim = this.getAnimation();
       if (anim) this.playAnimation(anim, this.time());
       this.mascot.anchor = {
-        x: cursor.x + Math.round(offsetX * this.scaling),
-        y: cursor.y + Math.round(offsetY * this.scaling),
+        x: cursor.x,
+        y: cursor.y + Math.round(120 * this.scaling),
       };
     }
 
