@@ -1,0 +1,14 @@
+.stickman-pet {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: auto;
+  transform-origin: center center;
+  z-index: 2147483647;
+}
